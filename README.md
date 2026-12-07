@@ -9,3 +9,7 @@ Use Node.js 22 and the matching Expo SDK 57 dependency set. Android is the first
 Copy `.env.example` to the ignored local `.env` and fill in the relevant values as the integrations are configured. The template lists the full environment contract.
 
 Once the scaffold is present, run `npm install` and build the development client with `npx expo run:android` or `npx expo run:ios` on the supported host. See [the v1 plan](PLAN.md) for project scope.
+
+## Wayfinder
+
+[Open the Wayfinder Map](https://github.com/itsadilkp-pixel/my-cal-ai/issues/1) to review decisions or use the [build tracker](https://github.com/itsadilkp-pixel/my-cal-ai/issues/13) to work through the app. See the [roadmap and research notes](docs/wayfinder/README.md) for details.
