@@ -4,11 +4,11 @@ Bulky AI is a mobile meal and macro tracking app built with Expo. The repository
 
 ## Development
 
-Use Node.js 22 and the matching Expo SDK 57 dependency set. Android is the first development target. Plan to verify iOS on a supported macOS build host or cloud build and iOS device.
+Use Node.js 22 and the matching Expo SDK 57 dependency set. Android is the native platform for v1.
 
 Copy `.env.example` to the ignored local `.env` and fill in the relevant values as the integrations are configured. The template lists the full environment contract.
 
-Once the scaffold is present, run `npm install` and build the development client with `npx expo run:android` or `npx expo run:ios` on the supported host. See [the v1 plan](PLAN.md) for project scope.
+Once the scaffold is present, run `npm install` and build the development client with `npx expo run:android` on the configured Windows workstation. See [the v1 plan](PLAN.md) for project scope.
 
 ## Wayfinder
 
