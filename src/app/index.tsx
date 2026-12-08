@@ -1,23 +1,18 @@
+import { useAuth } from '@clerk/expo';
 import { Image } from 'expo-image';
+import { Redirect, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Alert, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-function showStagingAlert(message: string) {
-  const title = 'Coming in Part 2';
-
-  if (Platform.OS === 'web') {
-    window.alert(`${title}\n\n${message}`);
-    return;
-  }
-
-  Alert.alert(title, message);
-}
+import { birthdayRoute } from '@/onboarding/session';
 
 export default function WelcomeScreen() {
+  const router = useRouter();
   const insets = useSafeAreaInsets();
 
-  // Part 2 wires onboarding, sign-in, and the signed-in redirect.
+  const { isLoaded, isSignedIn } = useAuth();
+  if (isLoaded && isSignedIn) return <Redirect href="/home" />;
   return (
     <ScrollView
       className="flex-1 bg-[#FEFDFD]"
@@ -49,7 +44,7 @@ export default function WelcomeScreen() {
         <Pressable
           accessibilityRole="button"
           className="mt-[17px] h-[48px] w-full flex-row items-center justify-center rounded-full bg-black active:opacity-90"
-          onPress={() => showStagingAlert('Onboarding will be available in the next build.')}
+          onPress={() => router.push(birthdayRoute)}
         >
           <Text className="text-[16px] font-bold tracking-[-0.4px] text-white">Get Started</Text>
           <Text accessible={false} className="absolute right-[22px] text-[24px] text-white">→</Text>
@@ -57,7 +52,7 @@ export default function WelcomeScreen() {
         <Pressable
           accessibilityRole="button"
           hitSlop={12}
-          onPress={() => showStagingAlert('Sign-in will be available in the next build.')}
+          onPress={() => router.push('/sign-in')}
         >
           <Text className="mt-[13px] text-center text-[15px] tracking-[-0.5px] text-[#262626]">
             Already have an account? <Text className="font-bold text-black">Sign In</Text>
