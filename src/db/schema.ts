@@ -62,6 +62,15 @@ export const users = pgTable('users', {
   ...timestamps,
 });
 
+// One row per Clerk identity, kept after the profile is deleted. The marker is
+// what makes deletion final: late deliveries and in-flight saves consult it
+// before they may write to `users`.
+export const clerkIdentities = pgTable('clerk_identities', {
+  clerkUserId: text().primaryKey(),
+  lastEventAt: timestamp({ withTimezone: true }),
+  deletedAt: timestamp({ withTimezone: true }),
+});
+
 export const meals = pgTable(
   'meals',
   {
@@ -89,5 +98,6 @@ export const meals = pgTable(
 
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
+export type ClerkIdentity = typeof clerkIdentities.$inferSelect;
 export type Meal = typeof meals.$inferSelect;
 export type NewMeal = typeof meals.$inferInsert;
