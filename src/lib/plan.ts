@@ -65,13 +65,16 @@ export const planInputSchema = z.object({
 });
 
 export type PlanInput = z.infer<typeof planInputSchema>;
-export type Plan = {
-  calories: number;
-  protein: number;
-  carbs: number;
-  fat: number;
-  rationale: string;
-};
+
+export const planSchema = z.object({
+  calories: z.number().int().min(0),
+  protein: z.number().int().min(0),
+  carbs: z.number().int().min(0),
+  fat: z.number().int().min(0),
+  rationale: z.string().min(1),
+});
+
+export type Plan = z.infer<typeof planSchema>;
 
 const activityFactors = {
   sedentary: 1.2,
