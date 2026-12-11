@@ -70,6 +70,22 @@ export function shiftCalendarDay(day: string, days: number): string {
   return instant.toISOString().slice(0, 10);
 }
 
+/**
+ * The Home calendar strip: `length` consecutive days ending today, starting on a
+ * Monday. Whatever the weekday, the visible window holds the last three whole
+ * weeks, so a Saturday still shows today rather than a page of the past.
+ */
+export function weekSnappedStrip(today: string, length = 21): string[] {
+  const weekday = zonedParts(new Date(`${today}T12:00:00.000Z`), 'UTC').weekday;
+  const start = shiftCalendarDay(today, -(length - 1) - (weekday - 1));
+  return Array.from({ length }, (_, index) => shiftCalendarDay(start, index));
+}
+
+/** True for a selectable day: a real date that is not in the future. */
+export function isSelectableDay(day: string, today: string): boolean {
+  return isCalendarDay(day) && day <= today;
+}
+
 function wallClock(day: string, time: string) {
   return Date.parse(`${day}T${time}:00.000Z`);
 }
